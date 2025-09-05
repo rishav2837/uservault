@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Users</title>
+  <style>
+    table,th,tr,td{
+      border: 1px solid black;
+    }
+  </style>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="body">
+    <form method="get" action="/user/add">
+        <button id="buttonadd" class="button">Add user</button>
+    </form>
+
+    <table id="table">
+      <tr>
+        <th class="th">Id</th>
+        <th class="th">Email</th>
+        <th class="th">Username</th>
+        <th class="th">Edit</th>
+        <th class="th">Delete</th>
+      </tr>
+      <% for(user of result) { %> 
+        <tr>
+          <td><%=user.id%></td>
+          <td><%=user.email%></td>
+          <td><%=user.username%></td>
+          <td>
+            <form method="GET" action="/user/<%=user.id%>/edit">
+              <button class="button">Edit username</button>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="/user/<%=user.id%>?_method=DELETE">
+              <button class="button">Delete user</button>
+            </form>
+          </td>
+        </tr>
+      <% } %>
+    </table>
+</body>
+</html>
